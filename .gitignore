@@ -1,0 +1,5 @@
+backup/*.json
+backup/*.csv
+backup/*.xlsx
+backup/*.pdf
+*.log
