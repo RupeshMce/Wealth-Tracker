@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <title>Wealth Tracker - Offline Personal Finance App</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "Segoe UI", "Arial"] },
+          colors: {
+            ink: "#111827",
+            mint: "#10b981",
+            amber: "#f59e0b",
+            coral: "#f97316",
+            ocean: "#0ea5e9"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+  <div id="boot" class="fixed inset-0 z-50 grid place-items-center bg-slate-950 text-white">
+    <div class="text-center">
+      <div class="mx-auto mb-5 h-12 w-12 rounded-xl bg-emerald-400 shadow-lg shadow-emerald-400/20"></div>
+      <h1 class="text-2xl font-semibold tracking-wide">Wealth Tracker</h1>
+      <p class="mt-2 text-sm text-slate-300">Opening your offline ledger...</p>
+    </div>
+  </div>
+
+  <div id="appShell" class="min-h-screen lg:grid lg:grid-cols-[280px_1fr]">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 -translate-x-full border-r border-slate-200 bg-white/95 shadow-xl backdrop-blur transition-transform duration-200 dark:border-slate-800 dark:bg-slate-950/95 lg:static lg:w-auto lg:translate-x-0 lg:shadow-none">
+      <div class="flex h-full flex-col">
+        <div class="flex items-center gap-3 border-b border-slate-200 px-5 py-5 dark:border-slate-800">
+          <div class="grid h-10 w-10 place-items-center rounded-lg bg-emerald-500 text-lg font-black text-white">W</div>
+          <div>
+            <p class="text-lg font-bold leading-5">Wealth Tracker</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Local finance cockpit</p>
+          </div>
+        </div>
+        <nav id="nav" class="flex-1 space-y-1 overflow-y-auto px-3 py-4"></nav>
+        <div class="border-t border-slate-200 p-4 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+          <p class="font-medium text-slate-700 dark:text-slate-200">Offline first</p>
+          <p class="mt-1">Your data stays in this browser's IndexedDB. Keep regular backups.</p>
+        </div>
+      </div>
+    </aside>
+
+    <main class="min-w-0">
+      <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85 sm:px-6">
+        <div class="flex items-center gap-3">
+          <button id="menuBtn" class="icon-btn lg:hidden" title="Open navigation" aria-label="Open navigation">M</button>
+          <div class="min-w-0 flex-1">
+            <h2 id="pageTitle" class="truncate text-xl font-semibold">Dashboard</h2>
+            <p id="pageSubtitle" class="truncate text-xs text-slate-500 dark:text-slate-400">A consolidated view of your wealth.</p>
+          </div>
+          <div class="hidden w-full max-w-sm items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-900 sm:flex">
+            <span class="text-slate-400">Search</span>
+            <input id="globalSearch" class="ml-2 w-full bg-transparent text-sm outline-none" placeholder="Search holdings, goals, accounts">
+          </div>
+          <button id="quickAddBtn" class="primary-btn">Add</button>
+          <button id="themeBtn" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">T</button>
+        </div>
+      </header>
+
+      <section id="offlineWarning" class="hidden border-b border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950 dark:text-amber-100 sm:px-6">
+        Some libraries are loading from CDN. Open once with internet, then keep this folder and browser cache intact for offline use. For strict offline packaging, place Dexie, Chart.js, jsPDF, SheetJS, and Tailwind locally in assets/vendor and update index.html.
+      </section>
+
+      <div id="page" class="mx-auto max-w-[1500px] px-4 py-5 sm:px-6"></div>
+    </main>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="fixed bottom-4 right-4 z-[70] space-y-2"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/dexie@4.0.8/dist/dexie.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <script src="utils/format.js"></script>
+  <script src="utils/math.js"></script>
+  <script src="db.js"></script>
+  <script src="services/portfolio.js"></script>
+  <script src="services/marketData.js"></script>
+  <script src="services/exportService.js"></script>
+  <script src="components/ui.js"></script>
+  <script src="charts/dashboardCharts.js"></script>
+  <script src="pages/dashboard.js"></script>
+  <script src="pages/transactions.js"></script>
+  <script src="pages/assets.js"></script>
+  <script src="pages/loans.js"></script>
+  <script src="pages/goals.js"></script>
+  <script src="pages/testimonials.js"></script>
+  <script src="pages/reports.js"></script>
+  <script src="pages/settings.js"></script>
+  <script src="routes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

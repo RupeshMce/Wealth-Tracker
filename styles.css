@@ -1,0 +1,129 @@
+:root {
+  color-scheme: light;
+  --ring: 0 0 0 3px rgba(16, 185, 129, .18);
+}
+
+html.dark { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { min-height: 100vh; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+button, input, select, textarea { font: inherit; }
+canvas { max-width: 100%; }
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  border-radius: .5rem;
+  background: #059669;
+  color: white;
+  padding: .55rem .9rem;
+  font-size: .875rem;
+  font-weight: 700;
+  transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.primary-btn:hover { background: #047857; box-shadow: 0 10px 30px rgba(5, 150, 105, .22); }
+.primary-btn:active { transform: translateY(1px); }
+.secondary-btn, .danger-btn, .ghost-btn, .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.35rem;
+  border-radius: .5rem;
+  border: 1px solid rgb(226 232 240);
+  background: white;
+  color: rgb(15 23 42);
+  padding: .5rem .78rem;
+  font-size: .875rem;
+  font-weight: 650;
+  transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+.dark .secondary-btn, .dark .ghost-btn, .dark .icon-btn {
+  border-color: rgb(30 41 59);
+  background: rgb(15 23 42);
+  color: rgb(226 232 240);
+}
+.danger-btn { border-color: rgb(254 202 202); color: rgb(185 28 28); }
+.dark .danger-btn { border-color: rgb(127 29 29); background: rgb(69 10 10); color: rgb(254 202 202); }
+.ghost-btn { background: transparent; }
+.icon-btn { width: 2.4rem; padding: .5rem; font-size: 1rem; }
+.secondary-btn:hover, .ghost-btn:hover, .icon-btn:hover { background: rgb(248 250 252); }
+.dark .secondary-btn:hover, .dark .ghost-btn:hover, .dark .icon-btn:hover { background: rgb(30 41 59); }
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  border-radius: .5rem;
+  padding: .68rem .8rem;
+  color: rgb(71 85 105);
+  font-size: .93rem;
+  font-weight: 650;
+}
+.nav-link:hover { background: rgb(241 245 249); color: rgb(15 23 42); }
+.dark .nav-link { color: rgb(148 163 184); }
+.dark .nav-link:hover { background: rgb(15 23 42); color: white; }
+.nav-link.active { background: rgb(209 250 229); color: rgb(6 95 70); }
+.dark .nav-link.active { background: rgba(16, 185, 129, .14); color: rgb(110 231 183); }
+
+.metric-card, .panel, .table-card {
+  border: 1px solid rgb(226 232 240);
+  background: rgba(255,255,255,.92);
+  border-radius: .5rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+.dark .metric-card, .dark .panel, .dark .table-card {
+  border-color: rgb(30 41 59);
+  background: rgba(15, 23, 42, .74);
+}
+.metric-card { padding: 1rem; }
+.panel { padding: 1rem; }
+.field {
+  width: 100%;
+  border-radius: .5rem;
+  border: 1px solid rgb(203 213 225);
+  background: white;
+  padding: .62rem .72rem;
+  font-size: .9rem;
+  outline: none;
+}
+.dark .field { border-color: rgb(51 65 85); background: rgb(2 6 23); color: rgb(241 245 249); }
+.field:focus { border-color: #10b981; box-shadow: var(--ring); }
+.label { display: block; margin-bottom: .35rem; font-size: .74rem; font-weight: 800; color: rgb(100 116 139); text-transform: uppercase; letter-spacing: .04em; }
+.dark .label { color: rgb(148 163 184); }
+
+.data-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .875rem; }
+.data-table th {
+  background: rgb(248 250 252);
+  color: rgb(71 85 105);
+  cursor: pointer;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  padding: .78rem .85rem;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.dark .data-table th { background: rgb(15 23 42); color: rgb(148 163 184); }
+.data-table td { border-top: 1px solid rgb(226 232 240); padding: .82rem .85rem; vertical-align: top; }
+.dark .data-table td { border-color: rgb(30 41 59); }
+.data-table tr:hover td { background: rgba(16, 185, 129, .04); }
+
+.toast {
+  border-radius: .5rem;
+  color: white;
+  min-width: 260px;
+  padding: .8rem .95rem;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, .22);
+  animation: toast-in .18s ease-out;
+}
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.progress-track { height: .5rem; overflow: hidden; border-radius: 999px; background: rgb(226 232 240); }
+.dark .progress-track { background: rgb(30 41 59); }
+.progress-bar { height: 100%; border-radius: inherit; background: #10b981; transition: width .25s ease; }
+
+@media (max-width: 640px) {
+  .data-table th, .data-table td { padding: .7rem .65rem; }
+}
